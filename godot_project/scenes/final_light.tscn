@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/final_light.gd" id="1_final"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_beam"]
+size = Vector2(64, 180)
+
+[node name="FinalLight" type="Area2D"]
+collision_layer = 16
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_final")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_beam")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Placeholder" type="Polygon2D" parent="Visual"]
+color = Color(1, 0.953, 0.769, 0.75)
+polygon = PackedVector2Array(-32, -90, 32, -90, 32, 90, -32, 90)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+
+[node name="Light" type="PointLight2D" parent="."]
+color = Color(1, 0.92, 0.7, 1)
+energy = 0.45
+texture_scale = 1.0

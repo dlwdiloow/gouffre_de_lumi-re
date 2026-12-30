@@ -1,0 +1,118 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_pause"]
+
+[sub_resource type="Theme" id="Theme_pause"]
+default_font_size = 8
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1_pause")
+
+[node name="Root" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_pause")
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.031, 0.82)
+
+[node name="Layout" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 6.0
+offset_right = -16.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="Root/Layout"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 6
+
+[node name="ResumeButton" type="Button" parent="Root/Layout/Buttons"]
+custom_minimum_size = Vector2(108, 20)
+layout_mode = 2
+text = "Reprendre"
+
+[node name="MainMenuButton" type="Button" parent="Root/Layout/Buttons"]
+custom_minimum_size = Vector2(108, 20)
+layout_mode = 2
+text = "Menu principal"
+
+[node name="QuitButton" type="Button" parent="Root/Layout/Buttons"]
+custom_minimum_size = Vector2(108, 20)
+layout_mode = 2
+text = "Quitter"
+
+[node name="Options" type="VBoxContainer" parent="Root/Layout"]
+custom_minimum_size = Vector2(132, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 1
+
+[node name="MusicLabel" type="Label" parent="Root/Layout/Options"]
+layout_mode = 2
+text = "Musique"
+
+[node name="MusicSlider" type="HSlider" parent="Root/Layout/Options"]
+custom_minimum_size = Vector2(132, 12)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="AmbienceLabel" type="Label" parent="Root/Layout/Options"]
+layout_mode = 2
+text = "Ambiance"
+
+[node name="AmbienceSlider" type="HSlider" parent="Root/Layout/Options"]
+custom_minimum_size = Vector2(132, 12)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SfxLabel" type="Label" parent="Root/Layout/Options"]
+layout_mode = 2
+text = "Effets"
+
+[node name="SfxSlider" type="HSlider" parent="Root/Layout/Options"]
+custom_minimum_size = Vector2(132, 12)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="UiLabel" type="Label" parent="Root/Layout/Options"]
+layout_mode = 2
+text = "Interface"
+
+[node name="UiSlider" type="HSlider" parent="Root/Layout/Options"]
+custom_minimum_size = Vector2(132, 12)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="ReduceEffects" type="CheckBox" parent="Root/Layout/Options"]
+layout_mode = 2
+text = "Réduire les effets"

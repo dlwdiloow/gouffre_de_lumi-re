@@ -1,0 +1,99 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/height_atmosphere.gd" id="1_atmosphere"]
+
+[node name="HeightAtmosphere" type="Node2D"]
+script = ExtResource("1_atmosphere")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.55, 0.58, 0.75, 1)
+
+[node name="Backgrounds" type="Node2D" parent="."]
+z_index = -100
+
+[node name="Abyss" type="Parallax2D" parent="Backgrounds"]
+scroll_scale = Vector2(1, 0.2)
+repeat_size = Vector2(320, 180)
+repeat_times = 4
+
+[node name="Placeholder" type="ColorRect" parent="Backgrounds/Abyss"]
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.043, 0.055, 0.09, 1)
+
+[node name="Sprite" type="Sprite2D" parent="Backgrounds/Abyss"]
+centered = false
+
+[node name="Hesitation" type="Parallax2D" parent="Backgrounds"]
+visible = false
+scroll_scale = Vector2(1, 0.2)
+repeat_size = Vector2(320, 180)
+repeat_times = 4
+
+[node name="Placeholder" type="ColorRect" parent="Backgrounds/Hesitation"]
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.09, 0.118, 0.173, 1)
+
+[node name="Sprite" type="Sprite2D" parent="Backgrounds/Hesitation"]
+centered = false
+
+[node name="LightWell" type="Parallax2D" parent="Backgrounds"]
+visible = false
+scroll_scale = Vector2(1, 0.2)
+repeat_size = Vector2(320, 180)
+repeat_times = 4
+
+[node name="Placeholder" type="ColorRect" parent="Backgrounds/LightWell"]
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.56, 0.4, 0.25, 1)
+
+[node name="Sprite" type="Sprite2D" parent="Backgrounds/LightWell"]
+centered = false
+
+[node name="AshParticles" type="CPUParticles2D" parent="."]
+z_index = -10
+position = Vector2(160, -90)
+amount = 40
+lifetime = 8.0
+preprocess = 8.0
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(160, 100)
+direction = Vector2(0, 1)
+spread = 30.0
+gravity = Vector2(0, 2)
+initial_velocity_min = 3.0
+initial_velocity_max = 9.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(0.45, 0.48, 0.6, 0.55)
+
+[node name="GodRays" type="Node2D" parent="."]
+visible = false
+z_index = -5
+position = Vector2(160, -90)
+
+[node name="Ray1" type="Node2D" parent="GodRays"]
+position = Vector2(-50, 0)
+rotation = 0.35
+
+[node name="Placeholder" type="Polygon2D" parent="GodRays/Ray1"]
+color = Color(1, 0.953, 0.769, 0.16)
+polygon = PackedVector2Array(-10, -130, 10, -130, 28, 130, -28, 130)
+
+[node name="Sprite" type="Sprite2D" parent="GodRays/Ray1"]
+
+[node name="Ray2" type="Node2D" parent="GodRays"]
+position = Vector2(70, 0)
+rotation = 0.25
+
+[node name="Placeholder" type="Polygon2D" parent="GodRays/Ray2"]
+color = Color(1, 0.953, 0.769, 0.12)
+polygon = PackedVector2Array(-6, -130, 6, -130, 18, 130, -18, 130)
+
+[node name="Sprite" type="Sprite2D" parent="GodRays/Ray2"]

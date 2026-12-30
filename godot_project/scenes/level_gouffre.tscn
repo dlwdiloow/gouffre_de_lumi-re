@@ -1,0 +1,92 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/level_gouffre.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/height_atmosphere.tscn" id="2_atmosphere"]
+[ext_resource type="PackedScene" path="res://scenes/final_light.tscn" id="3_final"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/player_camera.tscn" id="5_camera"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="7_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ending_screen.tscn" id="8_ending"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(320, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(16, 3872)
+
+[node name="LevelGouffre" type="Node2D"]
+script = ExtResource("1_level")
+level_width = 320.0
+out_of_bounds_margin = 64.0
+start_position = Vector2(160, -16)
+
+[node name="HeightAtmosphere" parent="." instance=ExtResource("2_atmosphere")]
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="Geometry"]
+position = Vector2(160, 16)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Placeholder" type="Polygon2D" parent="Geometry/Floor"]
+color = Color(0.118, 0.153, 0.22, 1)
+polygon = PackedVector2Array(-160, -16, 160, -16, 160, 16, -160, 16)
+
+[node name="WallLeft" type="StaticBody2D" parent="Geometry"]
+position = Vector2(8, -1904)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/WallLeft"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Placeholder" type="Polygon2D" parent="Geometry/WallLeft"]
+color = Color(0.118, 0.153, 0.22, 1)
+polygon = PackedVector2Array(-8, -1936, 8, -1936, 8, 1936, -8, 1936)
+
+[node name="WallRight" type="StaticBody2D" parent="Geometry"]
+position = Vector2(312, -1904)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/WallRight"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Placeholder" type="Polygon2D" parent="Geometry/WallRight"]
+color = Color(0.118, 0.153, 0.22, 1)
+polygon = PackedVector2Array(-8, -1936, 8, -1936, 8, 1936, -8, 1936)
+
+[node name="Platforms" type="Node2D" parent="Geometry"]
+
+[node name="Elements" type="Node2D" parent="."]
+
+[node name="Checkpoints" type="Node2D" parent="Elements"]
+
+[node name="DoubtPlatforms" type="Node2D" parent="Elements"]
+
+[node name="HeavinessZones" type="Node2D" parent="Elements"]
+
+[node name="HopeSparks" type="Node2D" parent="Elements"]
+
+[node name="WaveEmitters" type="Node2D" parent="Elements"]
+
+[node name="GazeBeams" type="Node2D" parent="Elements"]
+
+[node name="FinalLight" parent="." instance=ExtResource("3_final")]
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+
+[node name="PlayerCamera" parent="." instance=ExtResource("5_camera")]
+
+[node name="Hud" parent="." instance=ExtResource("6_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("7_pause")]
+main_menu_path = "res://scenes/main_menu.tscn"
+
+[node name="EndingScreen" parent="." instance=ExtResource("8_ending")]
+main_menu_path = "res://scenes/main_menu.tscn"

@@ -1,0 +1,64 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/doubt_platform.gd" id="1_doubt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(48, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(46, 3)
+
+[node name="DoubtPlatform" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_doubt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Trigger" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger"]
+position = Vector2(0, -5.5)
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Placeholder" type="Polygon2D" parent="Visual"]
+color = Color(0.369, 0.227, 0.333, 1)
+polygon = PackedVector2Array(-24, -4, -9, -4, -7, 0, -5, -4, 10, -4, 9, -1, 12, -4, 24, -4, 24, 2, 18, 4, 8, 2, 2, 4, -3, 1, -12, 4, -24, 3)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+
+[node name="Debris" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 12
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(24, 4)
+direction = Vector2(0, 1)
+spread = 45.0
+gravity = Vector2(0, 300)
+initial_velocity_min = 10.0
+initial_velocity_max = 40.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(0.55, 0.42, 0.55, 1)
+
+[node name="Crack" type="AudioStreamPlayer2D" parent="."]
+max_distance = 260.0
+attenuation = 1.5
+max_polyphony = 2
+bus = &"SFX"
+
+[node name="Crumble" type="AudioStreamPlayer2D" parent="."]
+max_distance = 260.0
+attenuation = 1.5
+max_polyphony = 2
+bus = &"SFX"

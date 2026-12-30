@@ -1,0 +1,8 @@
+# Fichiers recrees par Godot
+.godot/
+*.translation
+export_credentials.cfg
+
+# Systeme
+.DS_Store
+Thumbs.db

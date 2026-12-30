@@ -1,0 +1,36 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/anxiety_wave_emitter.gd" id="1_wave"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wave"]
+radius = 80.0
+
+[node name="AnxietyWaveEmitter" type="Node2D"]
+script = ExtResource("1_wave")
+
+[node name="SourcePlaceholder" type="Polygon2D" parent="."]
+color = Color(0.62, 0.36, 0.58, 1)
+polygon = PackedVector2Array(-7, 0, -3, -4, 0, -6, 3, -4, 7, 0, 3, 4, 0, 6, -3, 4)
+
+[node name="Ring" type="Node2D" parent="."]
+visible = false
+
+[node name="Placeholder" type="Polygon2D" parent="Ring"]
+color = Color(0.62, 0.36, 0.58, 0.85)
+polygon = PackedVector2Array(-6, 0, 0, -6, 6, 0, 0, 6)
+
+[node name="Sprite" type="Sprite2D" parent="Ring"]
+
+[node name="WaveArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WaveArea"]
+shape = SubResource("CircleShape2D_wave")
+
+[node name="PulseAudio" type="AudioStreamPlayer2D" parent="."]
+max_distance = 320.0
+attenuation = 1.2
+max_polyphony = 1
+bus = &"SFX"
